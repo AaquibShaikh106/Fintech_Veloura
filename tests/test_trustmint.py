@@ -150,6 +150,24 @@ class TrustmintApiTests(unittest.TestCase):
         self.assertEqual(status, 409)
         self.assertIn("quiet hours", data["reason"])
 
+    def test_contact_at_8am_is_allowed(self):
+        manager = self.login("Manager")
+        self.set_clock(dt.datetime(2026, 12, 1, 8, 0, tzinfo=self.current_time.tzinfo))
+        self.clear_case_activity()
+        status, data, _ = self.request("POST", "/api/action", {
+            "case_id": "TM-0001", "kind": "Call", "channel": "Phone", "note": "Synthetic test"
+        }, token=manager)
+        self.assertEqual(status, 200, data)
+
+    def test_contact_at_7pm_is_blocked(self):
+        manager = self.login("Manager")
+        self.set_clock(dt.datetime(2026, 12, 1, 19, 0, tzinfo=self.current_time.tzinfo))
+        status, data, _ = self.request("POST", "/api/action", {
+            "case_id": "TM-0001", "kind": "Call", "channel": "Phone", "note": "Synthetic test"
+        }, token=manager)
+        self.assertEqual(status, 409)
+        self.assertIn("quiet hours", data["reason"])
+
     def test_contact_within_24_hours_of_same_channel_is_blocked(self):
         manager = self.login("Manager")
         self.clear_case_activity()

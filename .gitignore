@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.key
+node_modules/
+.env
+.env.*
+!.env.example
+.claude-code-runtime/
+Claude Upload Code/
+Final Demo Code/
+/recoveriq/
+/trustmint_recoveriq/
+/RECOVERIQ_CODEX_PACKAGE.txt
+/trustmint_recoveriq.zip
+/unpack.py
+/index.html
+recoveriq/data/
+recoveriq/secrets/
+trustmint_recoveriq/data/
+trustmint_recoveriq/secrets/
+trustmint_recoveriq.zip
+
